@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Analysis Results</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css">
+    <style>
+        .chart-container {
+            margin: 20px 0;
+            padding: 15px;
+            background-color: white;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .model-results {
+            margin: 30px 0;
+        }
+        .confusion-matrix {
+            margin-bottom: 30px;
+        }
+        .download-section {
+            margin: 20px 0;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 5px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="text-center my-4">Network Traffic Analysis Results</h1>
+        
+        <div class="download-section">
+    <h3>Download Full Report</h3>
+    <div class="btn-group">
+        <a href="{{ url_for('download_result', filename=report_files.excel_filename) }}" class="btn btn-primary">
+            <i class="fas fa-file-excel"></i> Excel Report
+        </a>
+        <a href="{{ url_for('download_result', filename=report_files.pdf_filename) }}" class="btn btn-danger">
+            <i class="fas fa-file-pdf"></i> PDF Report
+        </a>
+    </div>
+</div>
+        
+        <div class="row">
+            <div class="col-md-6">
+                <div class="chart-container">
+                    <h3>Malicious Traffic Detection</h3>
+                    <img src="data:image/png;base64,{{ pie_chart }}" class="img-fluid">
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="chart-container">
+                    <h3>Threat Summary</h3>
+                    <ul class="list-group">
+                        <li class="list-group-item">
+                            <strong>Total Malicious Sessions:</strong> {{ malicious_summary.total_malicious }}
+                        </li>
+                        <li class="list-group-item">
+                            <strong>Top Malicious Ports:</strong>
+                            <ul>
+                                {% for port, count in malicious_summary.top_ports.items() %}
+                                    <li>Port {{ port }}: {{ count }} sessions</li>
+                                {% endfor %}
+                            </ul>
+                        </li>
+                        <li class="list-group-item">
+                            <strong>Top Malicious IPs:</strong>
+                            <ul>
+                                {% for ip, count in malicious_summary.top_ips.items() %}
+                                    <li>{{ ip }}: {{ count }} sessions</li>
+                                {% endfor %}
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="model-results">
+            <h2>Model Evaluation Results</h2>
+            {{ results_html|safe }}
+        </div>
+        
+        <div class="row">
+            {% for name, cm_image in cm_images.items() %}
+            <div class="col-md-6 confusion-matrix">
+                <div class="chart-container">
+                    <h3>{{ name }} Confusion Matrix</h3>
+                    <img src="data:image/png;base64,{{ cm_image }}" class="img-fluid">
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <div class="text-center my-4">
+            <a href="{{ url_for('upload_file') }}" class="btn btn-secondary">
+                <i class="fas fa-arrow-left"></i> Analyze Another File
+            </a>
+        </div>
+    </div>
+</body>
+</html>

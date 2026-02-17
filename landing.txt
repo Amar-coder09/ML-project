@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block content %}
+<body class="hero-bg">
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">CyberShield IDS</a>
+            <div class="ms-auto">
+                <a href="{{ url_for('login') }}" class="btn btn-outline-light me-2">Login</a>
+                <a href="{{ url_for('register') }}" class="btn btn-primary">Sign Up</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="py-5 mt-5">
+        <div class="container py-5">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h1 class="display-3 fw-bold mb-4">Advanced Network Intrusion Detection</h1>
+                    <p class="lead mb-5">Protect your network with AI-powered threat detection and real-time monitoring</p>
+                    <div class="d-flex gap-3">
+                        <a href="{{ url_for('register') }}" class="btn btn-primary btn-lg px-4">Get Started</a>
+                        <a href="#features" class="btn btn-outline-light btn-lg px-4">Learn More</a>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <img src="/static/images/ids-illustration.png" class="img-fluid" alt="IDS Illustration">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="py-5 bg-dark">
+        <div class="container py-5">
+            <h2 class="text-center mb-5 text-white">Powerful Security Features</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card h-100 p-4 text-center">
+                        <i class="bi bi-shield-lock feature-icon"></i>
+                        <h3>Real-time Detection</h3>
+                        <p>Identify and block malicious activities as they happen with our advanced detection algorithms.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 p-4 text-center">
+                        <i class="bi bi-graph-up-arrow feature-icon"></i>
+                        <h3>Traffic Analysis</h3>
+                        <p>Comprehensive visualization of network patterns and anomaly detection.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 p-4 text-center">
+                        <i class="bi bi-robot feature-icon"></i>
+                        <h3>AI-Powered</h3>
+                        <p>Machine learning models that continuously improve threat detection accuracy.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-black text-white py-4">
+        <div class="container text-center">
+            <p>&copy; 2023 CyberShield IDS. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+{% endblock %}

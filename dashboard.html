@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block content %}
+<body class="dashboard-bg" style="background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('/static/images/back.jpg');"></body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">PROJECT-IDS</a>
+            <div class="ms-auto d-flex align-items-center">
+                <span class="text-light me-3">Welcome, {{ username }}</span>
+                <a href="{{ url_for('logout') }}" class="btn btn-outline-light">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container py-5">
+        <div class="row mb-4">
+            <div class="col-12">
+                <h2 class="text-white">Security Dashboard</h2>
+                <p class="text-light">Monitor and analyze your network traffic</p>
+            </div>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card h-100">
+                    <div class="card-body text-center p-4">
+                        <i class="bi bi-upload feature-icon"></i>
+                        <h3>Upload Traffic Data</h3>
+                        <p class="mb-4">Analyze your network traffic by uploading CSV files containing session data.</p>
+                        <a href="{{ url_for('upload_file') }}" class="btn btn-primary">Upload Now</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100">
+                    <div class="card-body text-center p-4">
+                        <i class="bi bi-shield-check feature-icon"></i>
+                        <h3>Threat Alerts</h3>
+                        <p class="mb-4">View previous security reports and analysis of detected threats.</p>
+                        <a href="{{ url_for('view_reports') }}" class="btn btn-primary">View Reports</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100">
+                    <div class="card-body text-center p-4">
+                        <i class="bi bi-graph-up feature-icon"></i>
+                        <h3>Network Stats</h3>
+                        <p class="mb-4">See comprehensive statistics and visualizations of your network activity.</p>
+                        <a href="#" class="btn btn-primary">View Stats</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-body">
+                        <h4 class="text-white">Recent Activity</h4>
+                        <div class="table-responsive">
+                            <table class="table table-dark table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Time</th>
+                                        <th>Event</th>
+                                        <th>Severity</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Just now</td>
+                                        <td>User logged in</td>
+                                        <td><span class="badge bg-success">Info</span></td>
+                                        <td><button class="btn btn-sm btn-outline-light">Details</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>5 min ago</td>
+                                        <td>System scan completed</td>
+                                        <td><span class="badge bg-primary">Normal</span></td>
+                                        <td><button class="btn btn-sm btn-outline-light">Details</button></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+{% endblock %}

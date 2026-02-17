@@ -1,0 +1,188 @@
+{% extends "base.html" %}
+
+{% block content %}
+<body class="dashboard-bg" style="background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('/static/images/back.jpg');"></body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">PROJECT-IDS</a>
+            <div class="ms-auto d-flex align-items-center">
+                <span class="text-light me-3">Welcome, {{ username }}</span>
+                <a href="{{ url_for('logout') }}" class="btn btn-outline-light">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card shadow">
+                    <div class="card-header bg-primary text-white">
+                        <h3 class="mb-0">Upload Network Traffic Data</h3>
+                    </div>
+                    <div class="card-body">
+                        <form method="POST" enctype="multipart/form-data" action="{{ url_for('upload_file') }}">
+                            <div class="mb-3">
+                                <label for="file" class="form-label">Select CSV File</label>
+                                <input class="form-control" type="file" id="file" name="file" accept=".csv" required>
+                                <div class="form-text">Maximum file size: 16MB</div>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Analyze</button>
+                            <a href="{{ url_for('dashboard') }}" class="btn btn-outline-secondary ms-2">Cancel</a>
+                        </form>
+
+                        <div class="mt-4">
+                            <h5 class="alert-heading">NOTE: File Requirements</h5>
+                            <hr>
+                            <ol class="mb-0">
+                                <li class="mb-2">
+                                    <strong>File Format Requirements:</strong>
+                                    <ul>
+                                        <li>Only CSV (.csv) files accepted</li>
+                                        <li>Maximum file size: 16MB</li>
+                                        <li>Must use UTF-8 encoding</li>
+                                    </ul>
+                                </li>
+                                <!-- <li class="mb-2">
+                                    <strong>Required Columns (exact names, case-sensitive):</strong>
+                                    <div class="table-responsive mt-2">
+                                        <table class="table table-sm table-bordered">
+                                            <thead class="table-light">
+                                                <tr>
+                                                    <th>Column Name</th>
+                                                    <th>Data Type</th>
+                                                    <th>Description</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td><code>Time</code></td>
+                                                    <td>Numeric</td>
+                                                    <td>Timestamp of network event</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><code>Source</code></td>
+                                                    <td>Text</td>
+                                                    <td>Source IP address</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><code>Destination</code></td>
+                                                    <td>Text</td>
+                                                    <td>Destination IP address</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><code>Destination Port</code></td>
+                                                    <td>Numeric</td>
+                                                    <td>Port number</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><code>Protocol</code></td>
+                                                    <td>Text</td>
+                                                    <td>Network protocol used</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><code>Length</code></td>
+                                                    <td>Numeric</td>
+                                                    <td>Packet length</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><code>Info</code></td>
+                                                    <td>Text</td>
+                                                    <td>Additional packet information</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </li> -->
+                                <li class="mb-2">
+                                    <strong>Validation Rules:</strong>
+                                    <ul>
+                                        <li>Files missing any required column will be rejected immediately</li>
+                                        <li>Incorrect column names will cause rejection</li>
+                                        <li>Non-numeric values in <code>Time</code>, <code>Destination Port</code>, or <code>Length</code> columns will cause errors</li>
+                                        <li>Empty or corrupted files will be rejected</li>
+                                    </ul>
+                                </li>
+                                <li>
+                                    <strong>Example Valid CSV Header:</strong>
+                                    <div class="bg-dark text-light p-2 rounded mt-2">
+                                        <code>Time,Source,Destination,Destination Port,Protocol,Length,Info</code>
+                                    </div>
+                                </li>
+                            </ol>
+                            <hr>
+                            <div class="text-center">
+                                <a href="#" class="btn btn-sm btn-outline-info" data-bs-toggle="modal" data-bs-target="#helpModal">
+                                    <i class="bi bi-question-circle"></i> Need Help Formatting Your CSV?
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Help Modal -->
+    <div class="modal fade" id="helpModal" tabindex="-1" aria-labelledby="helpModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title" id="helpModalLabel">CSV File Formatting Help</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <h5>Sample Valid CSV Structure:</h5>
+                    <div class="table-responsive">
+                        <table class="table table-bordered">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Time</th>
+                                    <th>Source</th>
+                                    <th>Destination</th>
+                                    <th>Destination Port</th>
+                                    <th>Protocol</th>
+                                    <th>Length</th>
+                                    <th>Info</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1653045600</td>
+                                    <td>192.168.1.1</td>
+                                    <td>10.0.0.1</td>
+                                    <td>443</td>
+                                    <td>HTTPS</td>
+                                    <td>1500</td>
+                                    <td>GET /index.html</td>
+                                </tr>
+                                <tr>
+                                    <td>1653045601</td>
+                                    <td>192.168.1.2</td>
+                                    <td>10.0.0.2</td>
+                                    <td>80</td>
+                                    <td>HTTP</td>
+                                    <td>1200</td>
+                                    <td>POST /login</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <h5 class="mt-4">Common Issues and Solutions:</h5>
+                    <ul>
+                        <li><strong>Missing columns:</strong> Ensure all 7 required columns are present</li>
+                        <li><strong>Wrong data types:</strong> Verify numeric columns contain only numbers</li>
+                        <li><strong>Encoding problems:</strong> Save your CSV as UTF-8 format</li>
+                        <li><strong>Empty values:</strong> Fill or remove rows with missing data</li>
+                    </ul>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <a href="/static/sample_traffic.csv" class="btn btn-primary" download>
+                        <i class="bi bi-download"></i> Download Sample CSV
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+{% endblock %}
